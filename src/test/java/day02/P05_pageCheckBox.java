@@ -17,9 +17,15 @@ public class P05_pageCheckBox {
         Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
         Page page = browser.newPage();
         page.setViewportSize(width,height);
-        page.navigate("https://testotomasyonu.com/category/7/products");
-        page.check("(//span[@class='checkmark'])[1]");
-        Thread.sleep(5000);
+
+        // Sayfayi ac
+        page.navigate("https://the-internet.herokuapp.com/checkboxes");
+
+        // ilk checkbox'i isaretle
+        page.check("(//input[@type='checkbox'])[1]");
+        Thread.sleep(3000);
+
+        page.uncheck("(//input[@type='checkbox'])[2]");
         page.mouse().wheel(0,500);
         //page.uncheck("(//span[@class='checkmark'])[1]");
         // Aldığımız hatanın temel nedeni, Playwright'ın .uncheck()
@@ -27,7 +33,7 @@ public class P05_pageCheckBox {
         // <input type="checkbox"> (veya role="checkbox")
         // elementleriyle çalışmasıdır.
 
-        Thread.sleep(5000);
+        Thread.sleep(2000);
 
         page.close();
         browser.close();
